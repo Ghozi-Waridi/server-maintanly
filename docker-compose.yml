@@ -1,0 +1,63 @@
+services:
+  # MySQL Database
+  mysql-server:
+    image: mysql:8.0
+    container_name: db-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: maintain
+      MYSQL_USER: user
+      MYSQL_PASSWORD: user123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      maintain-network:
+        ipv4_address: 172.20.0.10
+
+  go-server:
+    build: ./go-server
+    container_name: maintainly-go-server
+    restart: unless-stopped
+    depends_on:
+      - mysql-server
+    environment:
+      # DB_HOST: mysql-server
+      DB_HOST: db-mysql
+      DB_NAME: maintain
+      DB_USER: user
+      DB_PASSWORD: user123
+    ports:
+      - "8080:80"
+    networks:
+      maintain-network:
+        ipv4_address: 172.20.0.20
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db-mysql
+      PMA_USER: root
+      PMA_PASSWORD: root
+    depends_on:
+      - mysql-server
+    networks:
+      maintain-network:
+        ipv4_address: 172.20.0.30
+
+networks:
+  maintain-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+
+volumes:
+  mysql_data:

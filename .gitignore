@@ -1,0 +1,68 @@
+   # -----------------------------
+# Project ignores for maintainly
+# -----------------------------
+
+# Environment files (do NOT commit secrets)
+.env
+.env.*
+.env.local
+.env.production
+.env.test
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Go build / tooling
+/bin/
+/build/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.out
+
+# Go modules & vendor
+/vendor/
+Godeps/
+*.mod
+*.sum
+
+# Logs
+*.log
+
+# IDEs and editors
+.vscode/
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+
+# Docker
+docker-compose.override.yml
+docker-compose.override.yaml
+# if you keep local docker env files
+docker.env
+
+# Database (local files / volumes)
+database/*.db
+database/*.sqlite
+database/mysql_data/
+
+# Dependency directories
+node_modules/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Other
+.envrc
+.env.production.local
+
+# End of file
