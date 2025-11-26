@@ -66,3 +66,9 @@ node_modules/
 .env.production.local
 
 # End of file
+API_GUIDE.md
+CARA_MENJALANKAN.md
+CHEATSHEET.md
+DEVELOPMENT.md
+PROJECT_SUMMARY.md
+test_api.sh
